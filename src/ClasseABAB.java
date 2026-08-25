@@ -10,8 +10,8 @@ public class ClasseABAB {
         Random random = new Random();
 
         for(int i = 0; i<10; i++){
-            int numAleatorio = random.nextInt(100);
-            int numAleatorio2 = random.nextInt(100);
+            int numAleatorio = random.nextInt(11);
+            int numAleatorio2 = random.nextInt(11);
             lista.add(numAleatorio);
             lista2.add(numAleatorio2);
         }
@@ -21,6 +21,7 @@ public class ClasseABAB {
         System.out.println(hasRepeat(lista));
         System.out.println(listRepeat(lista));
         System.out.println(uniaoL1L2(lista,lista2));
+        System.out.println(intersecL1L2(lista,lista2));
     }
     public static int n0ocorrencias(ArrayList<Integer> l, Integer el){
         int n = 0;
@@ -69,6 +70,17 @@ public class ClasseABAB {
         return repeat;
     }
     public static ArrayList uniaoL1L2(ArrayList lista1, ArrayList lista2){
+        ArrayList<Integer> listaU;
+        listaU = new ArrayList<>();
+        for (int i = 9; i > 0; i--) {
+            listaU.add((Integer) lista1.get(i));
+            if(!listaU.contains(lista2.get(i))){
+                listaU.add((Integer) lista2.get(i));
+            }
+        }
+        return listaU;
+    }
+    public static ArrayList intersecL1L2(ArrayList lista1, ArrayList lista2){
         ArrayList<Integer> listaU;
         listaU = new ArrayList<>();
         for (int i = 0; i < lista1.size(); i++) {
