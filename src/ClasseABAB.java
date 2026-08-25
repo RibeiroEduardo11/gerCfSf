@@ -17,7 +17,26 @@ public class ClasseABAB {
         }
         System.out.println(lista);
         System.out.println(elemRep1(lista));
+    }
+    public static int n0ocorrencias(ArrayList<Integer> l, Integer el){
+        int n = 0;
+        for (int i = 0; i<l.size(); i++){
+            if (el.equals(l.get(i))){
+                n++;
+            }
         }
+        return n;
+    }
+    public static boolean hasRepeat(ArrayList<Integer> l){
+        for (int i = 0; i < l.size(); i++){
+            for (int j = l.size()-1; j>i; j--){
+                if (l.get(i).equals(l.get(j))){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     public static int elemRep1(ArrayList lista){
         int cont = 0;
         for(int i = 0; i<lista.size(); i++){
@@ -29,5 +48,20 @@ public class ClasseABAB {
         }
         return cont;
     }
-
+    public static ArrayList<Integer> listRepeat (ArrayList<Integer> l){
+        ArrayList<Integer> repeat = new ArrayList<>();
+        if(!hasRepeat(l)){
+            return repeat;
+        }
+        for (int i = 0; i < l.size(); i++){
+            for (int j = l.size()-1; j>i; j--){
+                if (l.get(i).equals(l.get(j))){
+                    if(!repeat.contains(l.get(i))){
+                        repeat.add(l.get(i));
+                    }
+                }
+            }
+        }
+        return repeat;
+    }
 }
