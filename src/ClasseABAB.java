@@ -17,6 +17,10 @@ public class ClasseABAB {
         }
         System.out.println(lista);
         System.out.println(elemRep1(lista));
+        System.out.println(n0ocorrencias(lista, lista.get(2)));
+        System.out.println(hasRepeat(lista));
+        System.out.println(listRepeat(lista));
+        System.out.println(uniaoL1L2(lista,lista2));
     }
     public static int n0ocorrencias(ArrayList<Integer> l, Integer el){
         int n = 0;
@@ -63,5 +67,15 @@ public class ClasseABAB {
             }
         }
         return repeat;
+    }
+    public static ArrayList uniaoL1L2(ArrayList lista1, ArrayList lista2){
+        ArrayList<Integer> listaU;
+        listaU = new ArrayList<>();
+        for (int i = 0; i < lista1.size(); i++) {
+            if(lista1.get(i) == lista2.get(i)){
+                listaU.add((Integer) lista1.get(i));
+            }
+        }
+        return listaU;
     }
 }
